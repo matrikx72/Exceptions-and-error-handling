@@ -7,9 +7,7 @@
 
 
 int main()
-
 {
-	
 	Triangle* tr = nullptr;
 	try 
 	{
@@ -120,7 +118,8 @@ int main()
 		rh = new Rhombus(7, 65, 120);
 		rh->Validate();
 	}
-	catch (const Exception& err) {
+	catch (const Exception& err) 
+	{
 		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete rh;
 		rh = nullptr;
@@ -134,6 +133,7 @@ int main()
 			figure->print_info();
 		}
 	}
+	
 	delete tr;
 	delete rt; 
 	delete it; 
