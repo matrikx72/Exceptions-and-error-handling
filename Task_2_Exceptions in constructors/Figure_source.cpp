@@ -7,18 +7,17 @@
 
 
 int main()
-
-{
-	
+{	
 	Triangle* tr = nullptr;
 	try 
 	{
-		tr = new Triangle (3, 8, 5, 35, 55, 90);
+		tr = new Triangle (3, 0, 5, 35, 55, 90);
 		tr->Validate();
+		
 	}
-	catch (const Exception& err) 
+	catch (const Exception& err)
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete tr;
 		tr = nullptr;
 	}
@@ -26,12 +25,13 @@ int main()
 	RightTriangle* rt = nullptr;
 	try
 	{
-		rt = new RightTriangle(3, 4, 5, 30, 60);
+		rt = new RightTriangle(3, 4, 5, 35, 60);
 		rt->Validate();
+		
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete rt;
 		rt = nullptr;
 	}
@@ -41,10 +41,11 @@ int main()
 	{
 		it = new IsoscelesTriangle(5, 7, 50, 80);
 		it->Validate();
+		
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete it;
 		it = nullptr;
 	}
@@ -54,10 +55,11 @@ int main()
 	{
 		et = new EquilateralTriangle(8);
 		et->Validate();
+		
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete et;
 		et = nullptr;
 	}
@@ -65,12 +67,12 @@ int main()
 	Quadrilateral* qu = nullptr;
 	try
 	{
-		qu = new Quadrilateral(4, 4, 4, 4, 78, 100, 108, 72);
+		qu = new Quadrilateral(4, 4, 4, 4, 78, 102, 120, 72);
 		qu->Validate();
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete qu;
 		qu = nullptr;
 	}
@@ -80,10 +82,11 @@ int main()
 	{
 		rect = new Rectangle(4, 8);
 		rect->Validate();
+		
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete rect;
 		rect = nullptr;
 	}
@@ -93,10 +96,11 @@ int main()
 	{
 		sq = new Square(5);
 		sq->Validate();
+		
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete sq;
 		sq = nullptr;
 	}
@@ -104,12 +108,12 @@ int main()
 	Parallelogram* para = nullptr;
 	try
 	{		
-		para = new Parallelogram(6, 10, 80, 110);
+		para = new Parallelogram(6, 10, 70, 120);
 		para->Validate();
 	}
 	catch (const Exception& err) 
 	{
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete para;
 		para = nullptr;
 	}
@@ -117,11 +121,12 @@ int main()
 	Rhombus* rh = nullptr;;
 	try
 	{
-		rh = new Rhombus(7, 65, 120);
+		rh = new Rhombus(7, 60, 110);
 		rh->Validate();
+		
 	}
 	catch (const Exception& err) {
-		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
 		delete rh;
 		rh = nullptr;
 	}

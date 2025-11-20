@@ -11,7 +11,7 @@ Triangle::Triangle(double side_a, double side_b, double side_c,
 
 void Triangle::Validate() const
 {
-	if ((__side_a <= 0) || (__side_b <= 0) || (__side_c <= 0))
+	if ((__side_a <= 0) || (__side_b <=0) || (__side_c <=0))
 	{
 		std::cout << __FUNCTION__ << std::endl;
 		throw Exception("the sides should be positive", "Triangle");
@@ -22,12 +22,13 @@ void Triangle::Validate() const
 		std::cout << __FUNCTION__ << std::endl;
 		throw Exception("Sum of the angles is not equal to 180", "Triangle");
 	}
-};
 
+}
 
 double Triangle::get_side_a() const { return __side_a; }
 double Triangle::get_side_b() const { return __side_b; }
 double Triangle::get_side_c() const { return __side_c; }
+
 double Triangle::get_angle_A() const { return __angle_A; }
 double Triangle::get_angle_B() const { return __angle_B; }
 double Triangle::get_angle_C() const { return __angle_C; }
@@ -40,16 +41,17 @@ void Triangle::print_angle() const
 {
 	std::cout << "Angle: " << __angle_A << ", " << __angle_B << ", " << __angle_C;
 }
+
 RightTriangle :: RightTriangle(double side_a, double side_b, double side_c, double angle_A, double angle_B) :
 	Triangle(side_a, side_b, side_c, angle_A, angle_B, 90.0)
 {
-	__figure = "Right Triangle";
-		
-	if (std::abs((get_angle_A() + get_angle_B()) - 90.0) > 1e-6) 
+	
+	if (std::abs((get_angle_A() + get_angle_B()) - 90.0) > 1e-6)
 	{
 		std::cout << __func__ << std::endl;
 		throw Exception("Sum of angles A and B must be equal to 90", "RightTriangle");
 	}
+	__figure = "Right Triangle";
 }
 IsoscelesTriangle ::IsoscelesTriangle(double side_a, double side_b, double angle_A, double angle_B) :
 	Triangle(side_a, side_b, side_a, angle_A, angle_B, angle_A)
@@ -60,7 +62,8 @@ IsoscelesTriangle ::IsoscelesTriangle(double side_a, double side_b, double angle
 	bool sides_equal = std::abs(get_side_a() - get_side_c()) < 1e-6;
 	bool angles_equal = std::abs(get_angle_A() - get_angle_C()) < 1e-6;
 
-	if (!sides_equal || !angles_equal) {
+	if (!sides_equal || !angles_equal) 
+	{
 		std::cout << __func__ << std::endl;
 		throw Exception("Sides a and c or angles A and C are not equal for isosceles triangle", "IsoscelesTriangle");
 	}

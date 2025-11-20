@@ -30,6 +30,7 @@ double Quadrilateral::get_side_a() const { return __side_a; }
 double Quadrilateral::get_side_b() const { return __side_b; }
 double Quadrilateral::get_side_c() const { return __side_c; }
 double Quadrilateral::get_side_d() const { return __side_d; }
+
 double Quadrilateral::get_angle_A() const { return __angle_A; }
 double Quadrilateral::get_angle_B() const { return __angle_B; }
 double Quadrilateral::get_angle_C() const { return __angle_C; }
@@ -47,13 +48,14 @@ Parallelogram::Parallelogram(double side_a, double side_b, double angle_A, doubl
 	Quadrilateral(side_a, side_b, side_a, side_b, angle_A, angle_B, angle_A, angle_B)
 {
 	__figure = "Parallelogram";
-
+	
+}
+void Parallelogram::Validate() const{
 	if (std::abs((get_angle_A() + get_angle_B()) - 180) > 1e-6)
 	{
-		std::cout << __func__ << std::endl;
-		throw Exception("Sum of angles is not equal to 360", "Parallelogram");
+		std::cout << __FUNCTION__ << std::endl;
+		throw Exception("Sum of angles A and B is not equal to 180", "Parallelogram");
 	}
-
 }
 Rectangle::Rectangle(double side_a, double side_b)
 	: Parallelogram(side_a, side_b, 90.0, 90.0)
@@ -64,13 +66,14 @@ Rhombus::Rhombus(double side, double angle_A, double angle_B)
 	: Parallelogram(side, side, angle_A, angle_B)
 {
 	__figure = "Rhombus";
-
+		
 	if (std::abs((get_angle_A() + get_angle_B()) - 180) > 1e-6)
 	{
 		std::cout << __func__ << std::endl;
-		throw Exception("Sum of angles is not equal to 360", "Rhombus");
+		throw Exception("Sum of angles  A and B is not equal to 180", "Rhombus");
 	}
 }
+
 Square::Square(double side) : Rectangle(side, side)
 {
 	__figure = "Square";

@@ -1,12 +1,13 @@
 #include<iostream>
 #include<string>
+#include <stdexcept>
 
 
 int function(std::string str, int forbidden_length) 
 {
     if ((int)str.length() == forbidden_length) 
     {
-        throw "You have entered a word of forbidden length! Goodbye";
+        throw std::runtime_error ("You have entered a word of forbidden length! Goodbye");
     }
     return str.length();
 }
@@ -29,9 +30,9 @@ int main()
             int length = function(input, forbidden_length);
             std::cout << "The length of the word \"" << input << "\" is " << length << std::endl;
         }
-        catch (const char* err) 
+        catch (const std::exception& err)
         {
-            std::cout << err << std::endl;
+            std::cout << err.what() << std::endl;
             break;
         }
     }

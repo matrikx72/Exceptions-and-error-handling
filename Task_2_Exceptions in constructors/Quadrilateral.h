@@ -31,6 +31,7 @@ class Parallelogram : public Quadrilateral
 {
 public:
 	Parallelogram(double side_a, double side_b, double angle_A, double angle_B);
+	virtual void Validate() const;
 };
 
 class Rectangle : public Parallelogram
@@ -43,6 +44,7 @@ class Rhombus : public Parallelogram
 {
 public:
 	Rhombus(double side, double angle_A, double angle_B);
+	
 };
 
 class Square : public Rectangle

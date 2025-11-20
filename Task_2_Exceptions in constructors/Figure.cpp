@@ -1,11 +1,13 @@
 #include <iostream>
 #include<string>
 #include"Figure.h"
+#include"Exceptions.h"
 
 
-Figure::Figure(const std::string& figure, int side):__figure(figure), __side(side) {}
-
-	
+Figure::Figure(const std::string& figure, int side):__figure(figure), __side(side) 
+{
+	if (__side == 0) throw Exception ("the sides should be positive", "Figure");
+}
 	
 std::string Figure::get_name() const
 {
@@ -22,7 +24,6 @@ void Figure::print_info( ) const
 	std::cout << ") ";
 	std::cout << "Generated" << std::endl;
 	std::cout << std::endl;
-
 	
 }
 	

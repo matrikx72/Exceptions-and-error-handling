@@ -11,7 +11,7 @@ public:
 		   double angle_A, double angle_B, double angle_C);
 
 	virtual void Validate() const;
-	
+			
 	double get_side_a() const; 
 	double get_side_b() const; 
 	double get_side_c() const; 
@@ -28,6 +28,7 @@ class RightTriangle : public Triangle
 {
 public:
 	RightTriangle(double side_a, double side_b, double side_c, double angle_A, double angle_B);
+	
 };
 
 class IsoscelesTriangle : public Triangle
