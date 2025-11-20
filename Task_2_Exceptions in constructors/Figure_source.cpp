@@ -7,7 +7,11 @@
 
 
 int main()
+<<<<<<< HEAD
 {	
+=======
+{
+>>>>>>> cc18d5a161c1ff96dc119c030a2458e4561b04dd
 	Triangle* tr = nullptr;
 	try 
 	{
@@ -125,8 +129,14 @@ int main()
 		rh->Validate();
 		
 	}
+<<<<<<< HEAD
 	catch (const Exception& err) {
 		std::cout << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+=======
+	catch (const Exception& err) 
+	{
+		std::cerr << "Error creating the shape. (" << err.getClassName() << ") Reason: " << err.what() << std::endl;
+>>>>>>> cc18d5a161c1ff96dc119c030a2458e4561b04dd
 		delete rh;
 		rh = nullptr;
 	}
@@ -139,6 +149,7 @@ int main()
 			figure->print_info();
 		}
 	}
+	
 	delete tr;
 	delete rt; 
 	delete it; 
